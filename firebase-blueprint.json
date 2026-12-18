@@ -1,0 +1,289 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "الملف العام للاعب وإحصائيات اللعب بدون بيانات حساسة",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "avatarUrl": { "type": "string", "maxLength": 300 },
+        "teamId": { "type": "string", "maxLength": 128 },
+        "role": { "type": "string", "enum": ["player", "admin"] },
+        "status": { "type": "string", "enum": ["active", "banned"] },
+        "isGuest": { "type": "boolean" },
+        "gamesPlayed": { "type": "number" },
+        "wins": { "type": "number" },
+        "totalPoints": { "type": "number" },
+        "correctAnswers": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "displayName", "avatarUrl", "teamId", "role", "status", "isGuest", "gamesPlayed", "wins", "totalPoints", "correctAnswers", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "بيانات اللاعب الخاصة المعزولة (البريد الإلكتروني ورقم الهاتف)",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "authProvider": { "type": "string", "enum": ["google", "email", "phone", "guest"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "phone", "authProvider", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "سجل صلاحيات المشرفين الموثوق",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 120 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    },
+    "AdminInvite": {
+      "title": "AdminInvite",
+      "description": "صلاحية إشراف مسبقة مرتبطة ببريد إلكتروني موثق",
+      "type": "object",
+      "properties": {
+        "emailKey": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "grantedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["emailKey", "email", "grantedBy", "grantedAt"]
+    },
+    "Team": {
+      "title": "Team",
+      "description": "فريق مسابقات يتكون من 3 لاعبين كحد أقصى",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 50 },
+        "avatarUrl": { "type": "string", "maxLength": 300 },
+        "inviteCode": { "type": "string", "minLength": 6, "maxLength": 12, "pattern": "^[A-Z0-9]+$" },
+        "captainId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberIds": { "type": "array", "description": "قائمة معرفات الأعضاء بحد أقصى 3" },
+        "memberCount": { "type": "number" },
+        "isComplete": { "type": "boolean" },
+        "wins": { "type": "number" },
+        "totalPoints": { "type": "number" },
+        "matchesPlayed": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "avatarUrl", "inviteCode", "captainId", "memberIds", "memberCount", "isComplete", "wins", "totalPoints", "matchesPlayed", "createdAt", "updatedAt"]
+    },
+    "TeamMember": {
+      "title": "TeamMember",
+      "description": "تفاصيل وحالة اتصال عضو الفريق",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "username": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "avatarUrl": { "type": "string", "maxLength": 300 },
+        "role": { "type": "string", "enum": ["captain", "member"] },
+        "isOnline": { "type": "boolean" },
+        "lastSeenAt": { "type": "string", "format": "date-time" },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "username", "avatarUrl", "role", "isOnline", "lastSeenAt", "joinedAt"]
+    },
+    "QuestionPublic": {
+      "title": "QuestionPublic",
+      "description": "بيانات السؤال العامة دون الإجابة الصحيحة",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string", "enum": ["general", "football", "sports", "movies", "history", "science", "puzzles", "religion"] },
+        "text": { "type": "string", "minLength": 5, "maxLength": 500 },
+        "options": { "type": "array" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "timeLimit": { "type": "number" },
+        "points": { "type": "number" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["category", "text", "options", "imageUrl", "timeLimit", "points", "createdBy", "createdAt", "updatedAt"]
+    },
+    "QuestionSecret": {
+      "title": "QuestionSecret",
+      "description": "الإجابة الصحيحة والشرح (للإدارة فقط)",
+      "type": "object",
+      "properties": {
+        "questionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "correctIndex": { "type": "number" },
+        "explanation": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["questionId", "correctIndex", "explanation", "updatedAt"]
+    },
+    "Competition": {
+      "title": "Competition",
+      "description": "مسابقة جماعية مباشرة",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 500 },
+        "category": { "type": "string", "enum": ["general", "football", "sports", "movies", "history", "science", "puzzles", "religion", "mixed"] },
+        "status": { "type": "string", "enum": ["upcoming", "live", "finished"] },
+        "scheduledAt": { "type": "string", "maxLength": 60 },
+        "questionIds": { "type": "array" },
+        "timePerQuestion": { "type": "number" },
+        "basePoints": { "type": "number" },
+        "speedBonusMax": { "type": "number" },
+        "prizeTitle": { "type": "string", "maxLength": 120 },
+        "registeredTeamIds": { "type": "array" },
+        "maxTeams": { "type": "number" },
+        "winnerTeamId": { "type": "string", "maxLength": 128 },
+        "winnerTeamName": { "type": "string", "maxLength": 60 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "category", "status", "scheduledAt", "questionIds", "timePerQuestion", "basePoints", "speedBonusMax", "prizeTitle", "registeredTeamIds", "maxTeams", "winnerTeamId", "winnerTeamName", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Tournament": {
+      "title": "Tournament",
+      "description": "بطولة بنظام المجموعات وخروج المغلوب",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 500 },
+        "category": { "type": "string", "enum": ["general", "football", "sports", "movies", "history", "science", "puzzles", "religion", "mixed"] },
+        "maxTeams": { "type": "number" },
+        "status": { "type": "string", "enum": ["registration", "groups", "knockout", "finished"] },
+        "registeredTeamIds": { "type": "array" },
+        "groups": { "type": "array" },
+        "matches": { "type": "array" },
+        "prizeTitle": { "type": "string", "maxLength": 120 },
+        "winnerTeamId": { "type": "string", "maxLength": 128 },
+        "winnerTeamName": { "type": "string", "maxLength": 60 },
+        "startsAt": { "type": "string", "maxLength": 60 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "category", "maxTeams", "status", "registeredTeamIds", "groups", "matches", "prizeTitle", "winnerTeamId", "winnerTeamName", "startsAt", "createdBy", "createdAt", "updatedAt"]
+    },
+    "MatchResult": {
+      "title": "MatchResult",
+      "description": "نتيجة مسابقة مكتملة وسجل الترتيب",
+      "type": "object",
+      "properties": {
+        "competitionId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "competitionTitle": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "maxLength": 40 },
+        "winnerTeamId": { "type": "string", "maxLength": 128 },
+        "winnerTeamName": { "type": "string", "maxLength": 60 },
+        "standings": { "type": "array" },
+        "recordedBy": { "type": "string", "maxLength": 128 },
+        "finishedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["competitionId", "competitionTitle", "category", "winnerTeamId", "winnerTeamName", "standings", "recordedBy", "finishedAt"]
+    },
+    "Prize": {
+      "title": "Prize",
+      "description": "الجوائز والمكافآت في المنصة",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 300 },
+        "tier": { "type": "string", "enum": ["gold", "silver", "bronze", "special"] },
+        "pointsValue": { "type": "number" },
+        "recipientTeamName": { "type": "string", "maxLength": 60 },
+        "competitionTitle": { "type": "string", "maxLength": 100 },
+        "status": { "type": "string", "enum": ["available", "awarded"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "tier", "pointsValue", "recipientTeamName", "competitionTitle", "status", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "إشعارات المسابقات والبطولات والفرق",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "type": { "type": "string", "enum": ["competition_created", "team_invite_accepted", "tournament_schedule", "competition_started", "victory_qualified"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "message": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "linkTab": { "type": "string", "maxLength": 40 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "title", "message", "linkTab", "isRead", "createdAt"]
+    },
+    "NotificationReadReceipt": {
+      "title": "NotificationReadReceipt",
+      "description": "تأكيد قراءة الإشعارات العامة لكل مستخدم",
+      "type": "object",
+      "properties": {
+        "readAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["readAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserPublic" },
+      "description": "بيانات اللاعب العامة للعرض في التصنيفات والملف الشخصي"
+    },
+    "/users/{userId}/private/info": {
+      "schema": { "$ref": "UserPrivate" },
+      "description": "بيانات اللاعب الخاصة (البريد والهاتف)"
+    },
+    "/users/{userId}/notificationReads/{notificationId}": {
+      "schema": { "$ref": "NotificationReadReceipt" },
+      "description": "سجل قراءة الإشعارات العامة لكل مستخدم"
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "AdminRecord" },
+      "description": "قائمة المشرفين المعتمدين"
+    },
+    "/adminInvites/{inviteId}": {
+      "schema": { "$ref": "AdminInvite" },
+      "description": "دعوات الإشراف المرتبطة بالبريد الإلكتروني"
+    },
+    "/teams/{teamId}": {
+      "schema": { "$ref": "Team" },
+      "description": "بيانات الفرق المكونة من 3 لاعبين"
+    },
+    "/teams/{teamId}/members/{memberId}": {
+      "schema": { "$ref": "TeamMember" },
+      "description": "أعضاء الفريق وحالة الاتصال"
+    },
+    "/questions/{questionId}": {
+      "schema": { "$ref": "QuestionPublic" },
+      "description": "بنك الأسئلة العام بدون الإجابات الصحيحة"
+    },
+    "/questionSecrets/{questionId}": {
+      "schema": { "$ref": "QuestionSecret" },
+      "description": "الإجابات الصحيحة للأسئلة (مقيدة للمشرفين فقط)"
+    },
+    "/competitions/{competitionId}": {
+      "schema": { "$ref": "Competition" },
+      "description": "المسابقات الجماعية المباشرة"
+    },
+    "/tournaments/{tournamentId}": {
+      "schema": { "$ref": "Tournament" },
+      "description": "البطولات وجداول المباريات والمجموعات"
+    },
+    "/results/{resultId}": {
+      "schema": { "$ref": "MatchResult" },
+      "description": "سجل نتائج المسابقات المنتهية"
+    },
+    "/prizes/{prizeId}": {
+      "schema": { "$ref": "Prize" },
+      "description": "الجوائز والمكافآت"
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "Notification" },
+      "description": "الإشعارات المباشرة للمستخدمين"
+    }
+  }
+}
